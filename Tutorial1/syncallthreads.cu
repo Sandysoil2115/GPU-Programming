@@ -18,6 +18,8 @@ __device__ int nthreads = 0;
 	}
 	printf("Blockidx %d Threadidx %d,hello\n",blockIdx.x,threadIdx.x);
 	atomicAdd(&nthreads,1);
+	printf("nthreads=%d\n",nthreads);
+	__syncthreads();
 	if(nthreads < N*t)
 	{
 		printf("Waste code thread%d, block %d , threadno %d\n",nthreads,blockIdx.x,threadIdx.x);
